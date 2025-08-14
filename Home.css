@@ -1,0 +1,265 @@
+header {
+            background-color: #065bac;
+            padding: 15px 60px;
+            box-shadow: 0 5px 8px rgba(14, 14, 14, 0.137);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20rem;
+        }
+        .header-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: rgb(31, 75, 64);
+            background-color: #e0e9f7;
+            padding: 8px 16px;
+            border-radius: 5px;
+        }
+        .profile-section {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            background-color: #eff1f1;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .profile-section:hover {
+            background-color: #e0f7f1;
+        }
+        .profile-section i {
+            font-size: 24px;
+            color: rgb(31, 75, 64);
+        }
+        .profile-section span {
+            font-size: 16px;
+            color: #444;
+            font-weight: bold;
+        }
+        .profile-section:hover span {
+            color: rgb(4, 87, 126);
+        }
+        .settings-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #f7f7f7;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            border-radius: 5px;
+            min-width: 150px;
+            z-index: 1000;
+        }
+        .settings-dropdown.active {
+            display: block;
+        }
+        .settings-dropdown a {
+            display: block;
+            padding: 10px 15px;
+            color: rgb(4, 87, 126);
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .settings-dropdown a:hover {
+            background-color: #e0f7f1;
+            color: rgb(31, 75, 64);
+        }
+        
+/* Profile bar at the top */
+        .profile {
+            display: flex;
+            padding: 2px 60px;
+            gap: 2rem;
+            box-shadow: 0 5px 8px rgba(14, 14, 14, 0.137);
+            background-color: #f7f7f7;
+        }
+        .profle{
+            display: flex;
+            padding: 2px 60px;
+            gap: 4.5rem;
+            box-shadow: 0 5px 8px rgba(14, 14, 14, 0.137);
+            background-color: #f7f7f7;
+        }
+        .bxs{
+width: 7rem;
+justify-items: center;
+        }
+        /* Each box in the profile section */
+        .box {
+            border-radius: 5px;
+            padding: 15px 40px;
+            justify-items: center;
+            transition: all 0.3s ease;
+        }
+        span {
+            font-size: 18px;
+            font-weight: bold;
+            display: block;
+            margin-top: 5px;
+        }
+        /* New paragraph style inside box for data */
+        .box p {
+            font-size: 14px;
+            color: #555;
+            margin-top: 3px;
+        }
+        .box.active {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            background-color: #e0f7f1;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .dstr {
+            background-color: #f7f7f7;
+            height: 12rem;
+            padding: 2px 90px;
+            box-shadow: 0 5px 8px rgba(14, 14, 14, 0.137);
+        }
+        .profil {
+            display: flex;
+            gap: 18rem;
+        }
+        .bx {
+            border-radius: 5px;
+            padding-top: 12px;
+            text-align: center;
+            height: 6rem;
+            width: 15rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            background-color: #eff1f1;
+            border: 1px solid rgba(95, 85, 85, 0.1);
+            position: relative;
+            margin-bottom: 12px;
+        }
+        .bx i {
+            font-size: 36px;
+            color: rgb(31, 75, 64);
+            margin-bottom: 4px;
+        }
+        .stats {
+            font-size: 14px;
+            color: #444;
+            font-weight: normal;
+        }
+        h2 {
+        padding-left: 4rem;
+        }
+
+        /* System Alerts */
+        .system-alerts {
+            padding: 20px;
+            background-color: #fffbeb;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            border-left: 6px solid #ff9800;
+            height: 20rem;
+border-radius: 12px; margin-left: 40px;
+        }
+        .system-alerts h2 {
+            margin-bottom: 10px;
+            display: flex;
+            gap: 20px;
+        }
+        .alert-item {
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .investigate {
+            color: rgb(1, 99, 99);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .Aicon{
+            color: #ff9800;
+        }
+
+        body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    }
+
+    
+
+    .box {
+    border-radius: 5px;
+    padding-left: 80px;
+    padding-right: 80px; padding-top: 2px;
+    padding-bottom: 2px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    width: 8rem;
+    }
+
+    .box i {
+    font-size: 36px;
+    color: rgb(31, 75, 64);
+    margin-bottom: 10px;
+    }
+
+    .box span {
+    font-size: 18px;
+    font-weight: bold;
+    display: block;
+    margin-top: 5px;
+    }
+
+    .box.active {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    background-color: #e0f7f1;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .content {
+    padding: 30px;
+    display: none;
+    }
+
+    .content.active {
+    display: block;
+    }
+
+    button{
+            background-color:#e0f7f1 ;
+            border: none;
+        }
+        a{
+            text-decoration: none;
+            color: rgb(4, 87, 126);
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: #f7f7f7;
+            color: #444;
+            padding: 20px 60px;
+            text-align: center;
+            width: 90%;
+            box-shadow: 0 -5px 8px rgba(14, 14, 14, 0.137);
+            margin-top: 20px;
+        }
+        .footer-links a {
+            color: rgb(4, 87, 126);
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+            color: rgb(31, 75, 64);
+        }
+        .contact-info {
+            margin: 10px 0;
+            font-size: 14px;
+            color: #555;
+        }
+        .footer-logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: rgb(31, 75, 64);
+            margin-bottom: 10px;
+        }

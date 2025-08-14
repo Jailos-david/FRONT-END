@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REPORTS</title>
+    <link rel="stylesheet" href="Report.css">
+    <link rel="stylesheet" href="css/all.css">
+</head>
+<body style="background-color: rgb(206, 218, 218);">
+ <!-- Header -->
+<header>
+    <div class="header-logo">LMS Admin Dashboard</div>
+    <div class="profile-section">
+        <i class="fas fa-user-circle"></i>
+        <span>Admin</span>
+        <div class="settings-dropdown">
+            <a href="Profile.html">Edit Profile</a>
+            <a href="ChangePassword.html">Change Password</a>
+            <a href="Logout.html">Logout</a>
+        </div>
+    </div>
+</header>
+
+<!-- Tabs -->
+<div class="profile">
+<a href="AdmnDash.html"> <div class="box" data-tab="home">
+    <i class="fas fa-home"></i>
+    <span>Home</span>
+    </div></a>
+   <div class="box" data-tab="overview">
+    <a href="Overview.html"><i class="fas fa-tachometer-alt"></i>
+    <span>Overview</span></a>
+    </div>
+    <div class="box" data-tab="courses">
+    <a href="Courses.html"><i class="fas fa-book-open"></i>
+    <span>Courses</span></a>
+    </div>
+    <div class="box" data-tab="users">
+    <a href="Users.htm"><i class="fas fa-users"></i>
+    <span>Users</span></a>
+    </div>
+    <div class="box" data-tab="analytics">
+    <a href="Analytics.html"><i class="fas fa-chart-line"></i>
+    <span>Analytics</span></a>
+    </div>
+    <div class="box active" data-tab="reports">
+    <a href="Report.html"><i class="fas fa-file-alt"></i>
+    <span>Report</span></a>
+    </div>
+</div>
+
+    <h2 align="center">Create reports to inform Users about the System and other information <br>Concerning their Duties and categories.</h2>
+    <div id="reports" class="reports-grid" style="background-color: rgb(183, 204, 197); margin-left:12%; margin-right: 10%; border-radius: 20px;">
+    <!-- Reports Grid -->
+<div id="reports" class="reports-grid">
+    <div class="report-box">
+        <h3>User Activity Report</h3>
+        <button onclick="openUpload('User Activity Report')">Generate report</button>
+    </div>
+    <div class="report-box">
+        <h3>Course Performance</h3>
+        <button onclick="openUpload('Course Performance')">Generate report</button>
+    </div>
+    <div class="report-box">
+        <h3>Financial Analysis</h3>
+        <button onclick="openUpload('Financial Analysis')">Generate report</button>
+    </div>
+
+</div><div id="reports" class="reports-grid">
+
+    <div class="report-box">
+        <h3>Instructor Performance</h3>
+        <button onclick="openUpload('Instructor Performance')">Generate report</button>
+    </div>
+    <div class="report-box">
+        <h3>Certification Report</h3>
+        <button onclick="openUpload('Certification Report')">Generate report</button>
+    </div>
+    <div class="report-box">
+        <h3>System Report</h3>
+        <button onclick="openUpload('System Report')">Generate report</button>
+    </div>
+    
+</div></div>
+   <!-- Upload Section -->
+<div id="uploadSection" class="upload-section">
+    <h2 id="reportTitle"></h2>
+    <label>Report Title:</label>
+    <input type="text" placeholder="Enter report title">
+
+    <label>Report Description:</label>
+    <textarea placeholder="Enter details..."></textarea>
+
+    <label>Upload File:</label>
+    <input type="file">
+
+    <button>Submit Report</button>
+    <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+
+<script src="General.js"></script>
+</body>
+</html>

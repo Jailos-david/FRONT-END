@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin-Dshboard</title>
+    <link rel="stylesheet" href="Home.css">
+    <link rel="stylesheet" href="css/all.min.css">
+</head>
+<body>
+
+    <!-- Header -->
+<header>
+    <div class="header-logo">LMS Admin Dashboard</div>
+    <div class="profile-section">
+        <i class="fas fa-user-circle"></i>
+        <span>Admin</span>
+        <div class="settings-dropdown">
+            <a href="Profile.html">Edit Profile</a>
+            <a href="ChangePassword.html">Change Password</a>
+            <a href="Logout.html">Logout</a>
+        </div>
+    </div>
+</header>
+
+<div class="profile">
+    <div class="box active" data-tab="home">
+    <i class="fas fa-home"></i>
+    <span>Home</span>
+    </div>
+    <div class="box" data-tab="overview">
+    <a href="Overview.html"><i class="fas fa-tachometer-alt"></i>
+    <span>Overview</span></a>
+    </div>
+    <div class="box" data-tab="courses">
+    <a href="Courses.html"><i class="fas fa-book-open"></i>
+    <span>Courses</span></a>
+    </div>
+    <div class="box" data-tab="users">
+    <a href="Users.htm"><i class="fas fa-users"></i>
+    <span>Users</span></a>
+    </div>
+    <div class="box" data-tab="analytics">
+    <a href="Analytics.html"><i class="fas fa-chart-line"></i>
+    <span>Analytics</span></a>
+    </div>
+    <div class="box" data-tab="reports">
+    <a href="Report.html"><i class="fas fa-file-alt"></i>
+    <span>Report</span></a>
+    </div>
+</div>
+
+<!-- Tab Content -->
+<div class="content active" id="home">
+    <h2>Welcome to the Home Page</h2>
+    <p>Admin Dashboard here</p>
+    <!-- Profile summary section -->
+    <div class="profle">
+        <!-- Added <p> for dynamic data -->
+        <div class="bxs">
+            <span>Total Users</span>
+            <p id="totalUsersData">xxx</p> <!-- default value -->
+        </div>
+        <div class="bxs">
+            <span>Courses</span>
+            <p id="coursesData">xxx</p>
+        </div>
+        <div class="bxs">
+            <span>Active Users</span>
+            <p id="activeUsersData">xxx</p>
+        </div>
+        <div class="bxs">
+            <span>Completion</span>
+            <p id="completionData">xxx</p>
+        </div>
+        <div class="bxs">
+            <span>Avr Rating</span>
+            <p id="ratingData">xxx</p>
+        </div>
+        <div class="bxs">
+            <span>Certificates</span>
+            <p id="certificatesData">xxx</p>
+        </div>
+        <div class="bxs">
+            <span>Growth</span>
+            <p id="growthData">xxx</p>
+        </div>
+        <div class="bxs">
+            <span>Uptime</span>
+            <p id="uptimeData">xxx</p>
+        </div>
+    </div>
+
+    <br><br>
+    <!-- User Distribution section -->
+    <div class="dstr">
+        <h2 align="center">User Distribution</h2>
+        <div class="profil">
+            <div class="bx" data-tab="Students">
+                <i class="fas fa-users"></i>
+                <span>Students</span>
+                <div class="stats" id="studentsStats">xxx (y%)</div>
+            </div>
+            <div class="bx" data-tab="Instructor">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Instructor</span>
+                <div class="stats" id="instructorsStats">xxx (y%)</div>
+            </div>
+            <div class="bx" data-tab="Admin">
+                <i class="fas fa-user-shield"></i>
+                <span>Admins</span>
+                <div class="stats" id="adminsStats">xxx (y%)</div>
+            </div>
+        </div>
+    </div>
+
+<!-- System Alerts -->
+    <div class="system-alerts">
+        <h2>
+        <div class="Aicon">
+<i class="fas fa-exclamation-triangle"></i>
+            </div><div>System Alerts</div></h2>
+        <div class="alert-item" id="alert1">
+            xxx students haven't logged in for over a week across multiple courses 
+            <span class="investigate" data-id="alert1">investigate</span>
+        </div>
+        <div class="alert-item" id="alert2">
+            xxx instructors haven't accomplished their tasks over a week
+            <span class="investigate" data-id="alert2">investigate</span>
+        </div>
+        <div class="alert-item" id="alert3">
+            xxx students are inactive over a long period
+            <span class="investigate" data-id="alert3">investigate</span>
+        </div>
+    </div>
+<script src="General.js"></script>
+</div>
+
+<div class="content" id="overview">
+    <h2>Overview</h2>
+    <p>This is the overview section of the dashboard.</p>
+</div>
+
+<div class="content" id="courses" style="padding-left: 20%;">
+    <h2>Courses</h2>
+    <p>Manage or browse available courses <a href="Courses.html" style="text-decoration: none; color: rgb(3, 102, 89);">here</a>.</p>
+
+</div>
+
+<div class="content" id="students">
+    <h2>Students</h2>
+    <p>This is the students section of the dashboard.</p>
+</div>
+
+<div class="content" id="completion">
+    <h2>Completion</h2>
+    <p>Completed courses here.</p>
+</div>
+
+<div class="content" id="rating">
+    <h2>Rating</h2>
+    <p>Rating goes here.</p>
+</div>
+
+<div class="content" id="details">
+    <h2>Details</h2>
+    <p>The overall details are here.</p>
+</div>
+</div>
+
+<div class="content" id="users">
+    <h2>Users</h2>
+    <p>List and manage users here.</p>
+</div>
+
+<div class="content" id="analytics">
+    <h2>Analytics</h2>
+    <p>View performance and statistics <a href="statistics .html" style="text-decoration: none; color: rgb(3, 102, 89);">here</a>.</p>
+</div>
+
+<div class="content" id="reports">
+    <h2>Reports</h2>
+    <p>Generate reports <a href="Report.html" style="text-decoration: none; color: rgb(3, 102, 89);">here</a></p>
+</div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-logo">LMS Admin Dashboard</div>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="Courses.html">Courses</a>
+        <a href="Users.html">Users</a>
+        <a href="Analytics.html">Analytics</a>
+        <a href="Report.html">Reports</a>
+        <a href="Privacy.html">Privacy Policy</a>
+    </div>
+    <div class="contact-info">
+        <p>Email:<i class="fas fa-envelope" style="color: rgba(165, 42, 42, 0.747);"></i> lms@gmail.com | Phone:<i class="fas fa-phone" style="color: rgba(165, 42, 42, 0.747);"></i> (+255) 743-524-644</p>
+    </div>
+    <p>&copy; 2025 LMS Platform. All rights reserved.</p>
+</footer>
+
+<!-- JavaScript to handle tab switching -->
+<script>
+    const boxes = document.querySelectorAll('.box');
+    const contents = document.querySelectorAll('.content');
+
+    boxes.forEach(box => {
+    box.addEventListener('click', () => {
+        // Remove 'active' from all tabs
+        boxes.forEach(b => b.classList.remove('active'));
+        // Hide all content
+        contents.forEach(c => c.classList.remove('active'));
+
+        // Add 'active' to clicked tab
+        box.classList.add('active');
+
+        // Show corresponding content
+        const tabId = box.getAttribute('data-tab');
+        document.getElementById(tabId).classList.add('active');
+    });
+    });
+</script>
+</body>
+</html>

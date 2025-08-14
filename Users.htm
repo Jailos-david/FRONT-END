@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>users</title>
+    <link rel="stylesheet" href="css/all.css">
+    <link rel="stylesheet" href="Users.css">
+    <style>
+ .profile {
+            display: flex;
+            padding: 2px 60px;
+            gap: 6.5rem;
+            box-shadow: 0 5px 8px rgba(14, 14, 14, 0.137);
+            background-color: #f7f7f7;
+        }
+         .box {
+            border-radius: 5px;
+            padding: 15px 40px;
+            justify-items: center;
+            transition: all 0.3s ease;
+        }
+        span {
+            font-size: 18px;
+            font-weight: bold;
+            display: block;
+            margin-top: 5px;
+        }
+        /* New paragraph style inside box for data */
+        .box p {
+            font-size: 14px;
+            color: #555;
+            margin-top: 3px;
+        }
+        .box.active {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            background-color: #e0f7f1;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+         i {
+            font-size: 36px;
+            color: rgb(31, 75, 64);
+            margin-bottom: 4px;
+        }
+         a{
+            text-decoration: none;
+            color: rgb(4, 87, 126);
+        }
+    </style>
+</head>
+<body>
+ <!-- Header -->
+<header>
+    <div class="header-logo">LMS Admin Dashboard</div>
+    <div class="profile-section">
+        <i class="fas fa-user-circle"></i>
+        <span>Admin</span>
+        <div class="settings-dropdown">
+            <a href="Profile.html">Edit Profile</a>
+            <a href="ChangePassword.html">Change Password</a>
+            <a href="Logout.html">Logout</a>
+        </div>
+    </div>
+</header>
+
+   <!-- Tabs -->
+<div class="profile">
+<a href="AdmnDash.html"> <div class="box" data-tab="home">
+    <i class="fas fa-home"></i>
+    <span>Home</span>
+    </div></a>
+   <div class="box" data-tab="overview">
+    <a href="Overview.html"><i class="fas fa-tachometer-alt"></i>
+    <span>Overview</span></a>
+    </div>
+    <div class="box" data-tab="courses">
+    <a href="Courses.html"><i class="fas fa-book-open"></i>
+    <span>Courses</span></a>
+    </div>
+    <div class="box active" data-tab="users">
+    <a href="Users.htm"><i class="fas fa-users"></i>
+    <span>Users</span></a>
+    </div>
+    <div class="box " data-tab="analytics">
+    <a href="Analytics.html"><i class="fas fa-chart-line"></i>
+    <span>Analytics</span></a>
+    </div>
+    <div class="box" data-tab="reports">
+    <a href="Report.html"><i class="fas fa-file-alt"></i>
+    <span>Report</span></a>
+    </div>
+</div>
+<h2 align="center">users of the system</h2>
+
+
+
+ <div id="reports" class="reports-grid">
+    <div class="user">
+      <select name="sort" id="sort" onchange="sortTable()">
+        <option value="Name">Sort by: Name (A-Z)</option>
+        <option value="Course">Sort by: Course</option>
+        <option value="Role">Sort by: Role</option>
+      </select>
+    </div>
+    <div class="user">
+      <select name="filter" id="filter" onchange="filterContent()">
+        <option value="all">Filter: All Users</option>
+        <option value="students">Filter: Students</option>
+        <option value="instructors">Filter: Instructors</option>
+        <option value="courses">Filter: Courses</option>
+      </select>
+    </div>
+    <div class="user">
+      <h3>Export Users</h3>
+      <button onclick="openTab('export')">Export User</button>
+    </div>
+    <div class="user">
+      <h3>Add Users</h3>
+      <button onclick="openTab('addUser')">+Add User</button>
+    </div>
+  </div>
+
+  <div id="tabs">
+    <div id="all" class="tab-content active">
+      <table id="userTable">
+        <thead>
+          <tr>
+            <th onclick="sortTableByColumn(0)">Name</th>
+            <th onclick="sortTableByColumn(1)">Role</th>
+            <th onclick="sortTableByColumn(2)">ID</th>
+            <th onclick="sortTableByColumn(3)">Course</th>
+            <th onclick="sortTableByColumn(4)">Progress</th>
+            <th onclick="sortTableByColumn(5)">Grade</th>
+            <th onclick="sortTableByColumn(6)">Last Active</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- Table data will be populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+    <div id="students" class="tab-content">
+      <h3>Students</h3>
+      <table id="studentsTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Role</th>
+            <th>ID</th>
+            <th>Course</th>
+            <th>Progress</th>
+            <th>Grade</th>
+            <th>Last Active</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="studentsTableBody">
+          <!-- Student data will be populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+    <div id="instructors" class="tab-content">
+      <h3>Instructors</h3>
+      <table id="instructorsTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Role</th>
+            <th>ID</th>
+            <th>Course</th>
+            <th>Last Active</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="instructorsTableBody">
+          <!-- Instructor data will be populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+    <div id="courses" class="tab-content">
+      <h3>Courses</h3>
+      <table id="coursesTable">
+        <thead>
+          <tr>
+            <th>Course</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>ID</th>
+            <th>Progress</th>
+            <th>Grade</th>
+            <th>Last Active</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="coursesTableBody">
+          <!-- Course data will be populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+    <div id="export" class="tab-content">
+      <h3>Export Users</h3>
+      <table id="exportTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Role</th>
+            <th>ID</th>
+            <th>Course</th>
+            <th>Progress</th>
+            <th>Grade</th>
+            <th>Last Active</th>
+          </tr>
+        </thead>
+        <tbody id="exportTableBody">
+          <!-- Export data will be populated by JavaScript -->
+        </tbody>
+      </table>
+      <button onclick="exportUsers()" style="margin-top: 10px;">Download Users</button>
+    </div>
+    <div id="addUser" class="tab-content">
+      <h3>Add New User</h3>
+      <table id="addUserTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Role</th>
+            <th>ID</th>
+            <th>Course</th>
+            <th>Progress</th>
+            <th>Grade</th>
+            <th>Last Active</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="addUserTableBody">
+          <!-- Existing users will be populated by JavaScript -->
+        </tbody>
+      </table>
+      <div class="add-user-form">
+        <h4>Add New User</h4>
+        <label for="newName">Name:</label>
+        <input type="text" id="newName" required>
+        <label for="newRole">Role:</label>
+        <select id="newRole">
+          <option value="Student">Student</option>
+          <option value="Instructor">Instructor</option>
+          <option value="Admin">Admin</option>
+          <option value="Other Worker">Other Worker</option>
+        </select>
+        <label for="newId">ID:</label>
+        <input type="text" id="newId" required>
+        <label for="newCourse">Course:</label>
+        <input type="text" id="newCourse">
+        <label for="newProgress">Progress:</label>
+        <input type="text" id="newProgress">
+        <label for="newGrade">Grade:</label>
+        <input type="text" id="newGrade">
+        <label for="newLastActive">Last Active:</label>
+        <input type="text" id="newLastActive">
+        <button onclick="addNewUser()">Add User</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="messageModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3>User Details</h3>
+      <p id="modalContent"></p>
+    </div>
+  </div>
+
+  <script src="User.js"></script>
+</body>
+</html>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Dashboard</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f4f4f4;
+    }
+
+    header {
+            background-color: #065bac;
+            padding: 15px 60px;
+            box-shadow: 0 5px 8px rgba(14, 14, 14, 0.137);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20rem;
+        }
+        .header-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: rgb(31, 75, 64);
+            background-color: #e0e9f7;
+            padding: 8px 16px;
+            border-radius: 5px;
+        }
+        .profile-section {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            background-color: #eff1f1;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .profile-section:hover {
+            background-color: #e0f7f1;
+        }
+        .profile-section i {
+            font-size: 24px;
+            color: rgb(31, 75, 64);
+        }
+        .profile-section span {
+            font-size: 16px;
+            color: #444;
+            font-weight: bold;
+        }
+        .profile-section:hover span {
+            color: rgb(4, 87, 126);
+        }
+        .settings-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #f7f7f7;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            border-radius: 5px;
+            min-width: 150px;
+            z-index: 1000;
+        }
+        .settings-dropdown.active {
+            display: block;
+        }
+        .settings-dropdown a {
+            display: block;
+            padding: 10px 15px;
+            color: rgb(4, 87, 126);
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .settings-dropdown a:hover {
+            background-color: #e0f7f1;
+            color: rgb(31, 75, 64);
+        }
+     .profile {
+            display: flex;
+            padding: 2px 60px;
+            gap: 2rem;
+            box-shadow: 0 5px 8px rgba(14, 14, 14, 0.137);
+            background-color: #f7f7f7;
+        }
+         .box {
+            border-radius: 5px;
+            padding: 15px 40px;
+            justify-items: center;
+            transition: all 0.3s ease;
+        }
+        span {
+            font-size: 18px;
+            font-weight: bold;
+            display: block;
+            margin-top: 5px;
+        }
+        /* New paragraph style inside box for data */
+        .box p {
+            font-size: 14px;
+            color: #555;
+            margin-top: 3px;
+        }
+        .box.active {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            background-color: #e0f7f1;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+         i {
+            font-size: 36px;
+            color: rgb(31, 75, 64);
+            margin-bottom: 4px;
+        }
+         a{
+            text-decoration: none;
+            color: rgb(4, 87, 126);
+        }
+    .reports-grid {
+        display: flex;
+        gap: 15px;
+        padding: 20px;
+    }
+    .course-boxs {
+        flex: 1;
+        background: #fff;
+        border-radius: 8px;
+        padding: 15px;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        cursor: pointer;
+        text-align: center;
+        transition: background 0.3s ease;
+    }
+    .course-boxs:hover {
+        background: #f0f0f0;
+    }
+    .active-tab {
+        border: 2px solid #4CAF50;
+    }
+
+    .tab-content {
+        padding: 20px;
+        background: #fff;
+        margin: 0 20px 20px 20px;
+        border-radius: 8px;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+    .hidden {
+        display: none;
+    }
+
+    .details {
+        display: flex;
+        gap: 15px;
+        padding: 20px;
+    }
+    .box {
+        flex: 1;
+        background: #fff;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        cursor: pointer;
+    }
+    .box span {
+        display: block;
+        margin-top: 5px;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .modal {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.5);
+        display: none;
+        justify-content: center;
+        align-items: center;
+    }
+    .modal-content {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        width: 300px;
+    }
+    .modal-content h3 {
+        margin-top: 0;
+    }
+
+    /* New styles for report form */
+    button {
+        background: #4CAF50;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: background 0.3s ease;
+    }
+    button:hover {
+        background: #45a049;
+    }
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+        margin-bottom: 5px;
+    }
+    input[type="text"], textarea, select, input[type="file"] {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+</style>
+<link rel="stylesheet" href="css/all.css">
+</head>
+<body>
+ <!-- Header -->
+<header>
+    <div class="header-logo">LMS Admin Dashboard</div>
+    <div class="profile-section">
+        <i class="fas fa-user-circle"></i>
+        <span>Admin</span>
+        <div class="settings-dropdown">
+            <a href="Profile.html">Edit Profile</a>
+            <a href="ChangePassword.html">Change Password</a>
+            <a href="Logout.html">Logout</a>
+        </div>
+    </div>
+</header>
+
+<!-- Tabs -->
+ <div class="profile">
+<div class="box " data-tab="courses">
+    <a href="AdmnDash.html"><i class="fas fa-home"></i>
+    <span>Home</span></a>
+    </div>
+    <div class="box" data-tab="overview">
+    <a href="Overview.html"><i class="fas fa-tachometer-alt"></i>
+    <span>Overview</span></a>
+    </div>
+    <div class="box active" data-tab="courses">
+    <a href="Courses.html"><i class="fas fa-book-open"></i>
+    <span>Courses</span></a>
+    </div>
+    <div class="box" data-tab="users">
+    <a href="Users.htm"><i class="fas fa-users"></i>
+    <span>Users</span></a>
+    </div>
+    <div class="box" data-tab="analytics">
+    <a href="Analytics.html"><i class="fas fa-chart-line"></i>
+    <span>Analytics</span></a>
+    </div>
+    <div class="box" data-tab="reports">
+    <a href="Report.html"><i class="fas fa-file-alt"></i>
+    <span>Report</span></a>
+    </div>
+</div>
+
+<h2 align="center" style="margin-bottom: 4%; margin-top: 4%;">As Admin you can create and add courses to the System</h2>
+<!-- Tabs -->
+<div id="reports" class="reports-grid">
+    <div class="course-boxs active-tab" data-tab="instructors">
+        <h3>Instructors</h3>
+    </div>
+    <div class="course-boxs" data-tab="reports">
+        <h3>Create & Export Reports</h3>
+    </div>
+    <div class="course-boxs" data-tab="add-courses">
+        <h3>Add Courses</h3>
+    </div>
+</div>
+
+<!-- Tab content -->
+<div class="tab-content" id="instructors">
+    <h2>Instructors & Courses</h2>
+    <ul id="instructorList">
+        <li>John Doe - Math, Physics</li>
+        <li>Jane Smith - English, Literature</li>
+    </ul>
+    <button onclick="addCourseToInstructor()">+ Add Course to John</button>
+    <button onclick="removeCourseFromInstructor()">- Remove Course from Jane</button>
+</div>
+
+<div class="tab-content hidden" id="reports">
+    <h2>Create & Export Reports</h2>
+    <form id="reportForm">
+        <label>Report Title:</label>
+        <input type="text" id="reportTitle" placeholder="Enter report title" required>
+        
+        <label>Report Description:</label>
+        <textarea id="reportDescription" placeholder="Enter report details..." rows="5" required></textarea>
+        
+        <label>Upload Supporting File:</label>
+        <input type="file" id="reportFile">
+        
+        <div style="display:flex; gap:10px; margin-top:10px;">
+            <button type="button" onclick="createReport()">Create Report</button>
+            <button type="button" onclick="exportReport()">Export Report</button>
+        </div>
+    </form>
+    <hr style="margin:20px 0;">
+    <h3>Generated Reports:</h3>
+    <ul id="reportList"></ul>
+</div>
+
+<div class="tab-content hidden" id="add-courses">
+    <h2>Add New Course</h2>
+    <select id="courseSelect">
+        <option value="Biology">Biology</option>
+        <option value="Chemistry">Chemistry</option>
+        <option value="History">History</option>
+    </select>
+    <button onclick="addNewCourse()">Add Course</button>
+    <ul id="courseList">
+        <li>Math</li>
+        <li>Physics</li>
+    </ul>
+</div>
+
+<!-- Details -->
+<div class="details">
+    <div class="box" id="studentsBox">
+        <span id="studentsCount">120</span>
+        <span>Students</span>
+    </div>
+    <div class="box" id="completionBox">
+        <span id="completionPercent">75%</span>
+        <span>Completion</span>
+    </div>
+    <div class="box" id="ratingBox">
+        <span id="ratingValue">4.5</span>
+        <span>Rating</span>
+    </div>
+    <div class="box" id="viewDetailsBox">
+        <span>View <br> Details</span>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="detailsModal">
+    <div class="modal-content">
+        <h3>Details</h3>
+        <p>Students: <span id="modalStudents">120</span></p>
+        <p>Completion: <span id="modalCompletion">75%</span></p>
+        <p>Rating: <span id="modalRating">4.5</span></p>
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+    // Tab switching
+    document.querySelectorAll('.course-boxs').forEach(box => {
+        box.addEventListener('click', () => {
+            document.querySelectorAll('.course-boxs').forEach(b => b.classList.remove('active-tab'));
+            box.classList.add('active-tab');
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.add('hidden'));
+            document.getElementById(box.dataset.tab).classList.remove('hidden');
+        });
+    });
+
+    // Instructors dynamic update
+    function addCourseToInstructor() {
+        let list = document.getElementById('instructorList').children[0];
+        list.textContent += ", Biology";
+    }
+    function removeCourseFromInstructor() {
+        let list = document.getElementById('instructorList').children[1];
+        list.textContent = list.textContent.replace(", Literature", "");
+    }
+
+    // Reports functionality
+    let reports = [];
+    function createReport() {
+        const title = document.getElementById('reportTitle').value.trim();
+        const description = document.getElementById('reportDescription').value.trim();
+        const file = document.getElementById('reportFile').files[0];
+
+        if (!title || !description) {
+            alert("Please fill in all required fields.");
+            return;
+        }
+
+        reports.push({ title, description, fileName: file ? file.name : null });
+
+        const ul = document.getElementById('reportList');
+        ul.innerHTML = '';
+        reports.forEach(r => {
+            let li = document.createElement('li');
+            li.textContent = `${r.title} - ${r.fileName || "No file"}`;
+            ul.appendChild(li);
+        });
+
+        document.getElementById('reportForm').reset();
+        alert("Report created successfully!");
+    }
+
+    function exportReport() {
+        if (reports.length === 0) {
+            alert("No reports to export.");
+            return;
+        }
+        alert("Exporting reports...");
+    }
+
+    // Add courses
+    function addNewCourse() {
+        let course = document.getElementById('courseSelect').value;
+        let li = document.createElement('li');
+        li.textContent = course;
+        document.getElementById('courseList').appendChild(li);
+    }
+
+    // Dynamic details updates simulation
+    let students = 120, completion = 75, rating = 4.5;
+    setInterval(() => {
+        students += Math.floor(Math.random() * 3 - 1);
+        completion = Math.min(100, Math.max(0, completion + (Math.random() * 2 - 1)));
+        rating = Math.min(5, Math.max(0, rating + (Math.random() * 0.1 - 0.05)));
+
+        document.getElementById('studentsCount').textContent = students;
+        document.getElementById('completionPercent').textContent = completion.toFixed(1) + "%";
+        document.getElementById('ratingValue').textContent = rating.toFixed(1);
+    }, 3000);
+
+    // View details modal
+    document.getElementById('viewDetailsBox').addEventListener('click', () => {
+        document.getElementById('modalStudents').textContent = students;
+        document.getElementById('modalCompletion').textContent = completion.toFixed(1) + "%";
+        document.getElementById('modalRating').textContent = rating.toFixed(1);
+        document.getElementById('detailsModal').style.display = 'flex';
+    });
+    function closeModal() {
+        document.getElementById('detailsModal').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>

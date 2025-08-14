@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="Analytics.css">
+<link rel="stylesheet" href="css/all.min.css">
+</head>
+<body>
+ <!-- Header -->
+<header>
+    <div class="header-logo">LMS Admin Dashboard</div>
+    <div class="profile-section">
+        <i class="fas fa-user-circle"></i>
+        <span>Admin</span>
+        <div class="settings-dropdown">
+            <a href="Profile.html">Edit Profile</a>
+            <a href="ChangePassword.html">Change Password</a>
+            <a href="Logout.html">Logout</a>
+        </div>
+    </div>
+</header>
+    
+<!-- Tabs -->
+<div class="profile">
+<a href="AdmnDash.html"> <div class="box" data-tab="home">
+    <i class="fas fa-home"></i>
+    <span>Home</span>
+    </div></a>
+   <div class="box" data-tab="overview">
+    <a href="Overview.html"><i class="fas fa-tachometer-alt"></i>
+    <span>Overview</span></a>
+    </div>
+    <div class="box" data-tab="courses">
+    <a href="Courses.html"><i class="fas fa-book-open"></i>
+    <span>Courses</span></a>
+    </div>
+    <div class="box" data-tab="users">
+    <a href="Users.htm"><i class="fas fa-users"></i>
+    <span>Users</span></a>
+    </div>
+    <div class="box active" data-tab="analytics">
+    <a href="Analytics.html"><i class="fas fa-chart-line"></i>
+    <span>Analytics</span></a>
+    </div>
+    <div class="box" data-tab="reports">
+    <a href="Report.html"><i class="fas fa-file-alt"></i>
+    <span>Report</span></a>
+    </div>
+</div>
+<h2 align="center">View students and Progress</h2>
+
+<!-- Main Analytics Layout -->
+<div class="analytics-container">
+    <!-- Chart -->
+    <div>
+        <canvas id="analyticsChart"></canvas>
+    </div>
+
+    <!-- System Health -->
+    <div class="metrics">
+        <div class="metric-box">
+            <h3>Uptime</h3>
+            <p id="uptimeValue">Loading...</p>
+        </div>
+        <div class="metric-box">
+            <h3>Active Users</h3>
+            <p id="activeUsersValue">Loading...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Mfano: Fetch data kutoka backend (fake API)
+    async function loadAnalyticsData() {
+        // Hapa unaweza kubadilisha URL ya API yako
+        const response = await fetch("https://api.example.com/analytics");
+        const data = await response.json();
+
+        // Update metrics
+        document.getElementById("uptimeValue").textContent = data.uptime + "%";
+        document.getElementById("activeUsersValue").textContent = data.activeUsers.toLocaleString();
+
+        // Create chart
+        new Chart(document.getElementById("analyticsChart"), {
+            type: 'bar',
+            data: {
+                labels: data.labels,
+                datasets: [{
+                    label: 'Performance',
+                    data: data.values,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    }
+
+    // Kwa sasa, nitafanya mock data kama backend haipo
+    async function mockBackend() {
+        return {
+            uptime: 98.5,
+            activeUsers: 1234,
+            labels: ['React', 'python', 'UI/UX', 'MLT', 'Performance'],
+            values: [80, 70, 85, 65, 95]
+        };
+    }
+
+    // Badala ya fetch, tutumie mockBackend kwa sasa
+    mockBackend().then(data => {
+        document.getElementById("uptimeValue").textContent = data.uptime + "%";
+        document.getElementById("activeUsersValue").textContent = data.activeUsers.toLocaleString();
+
+        new Chart(document.getElementById("analyticsChart"), {
+            type: 'bar',
+            data: {
+                labels: data.labels,
+                datasets: [{
+                    label: 'Performance',
+                    data: data.values,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    });
+</script>
+
+<script src="General.js"></script>
+</body>
+</html>

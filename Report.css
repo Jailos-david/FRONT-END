@@ -1,0 +1,209 @@
+  body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f4f4f4;
+   
+    }
+
+    /* Report boxes grid */
+    .reports-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+        padding: 2rem;
+        padding-left: 15%;
+        padding-right: 15%;
+    }
+    .report-box {
+        background: rgb(150, 184, 194);
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 20rem;
+    }
+    .report-box h3 {
+        margin: 0 0 15px;
+        font-size: 18px;
+        color: #333;
+    }
+    .report-box button {
+        padding: 8px;
+        background: #007bff;
+        color: rgb(255, 255, 255);
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .report-box button:hover {
+        background: #0056b3;
+    }
+
+    /* Hidden upload section */
+    .upload-section {
+        display: none;
+        padding: 2rem;
+        background: white;
+        border-radius: 8px;
+        margin: 20px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        width: 70%;
+        justify-self: center;
+    }
+    .upload-section h2 {
+        margin-top: 0;
+    }
+    .upload-section input, .upload-section textarea {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    .upload-section button {
+        padding: 8px 15px;
+        background: #28a745;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+
+    }
+    .upload-section button:hover {
+        background: #1e7e34;
+    }
+    .back-btn {
+        background: #dc3545;
+        margin-top: 10px;
+    }
+    .back-dash{
+        padding: 8px;
+        background: #14a55d;
+        color: rgb(255, 255, 255);
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+        width: 14rem;
+        height: 2.5rem;
+        margin-left: 43%;
+        margin-top: 4rem;
+        font-weight: bold;
+        font-size: 18px;
+    }
+    .report-dash button:hover {
+        background: #083828;
+    }
+    header {
+            background-color: #065bac;
+            padding: 15px 60px;
+            box-shadow: 0 5px 8px rgba(14, 14, 14, 0.137);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20rem;
+        }
+        .header-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: rgb(31, 75, 64);
+            background-color: #e0e9f7;
+            padding: 8px 16px;
+            border-radius: 5px;
+        }
+        .profile-section {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            background-color: #eff1f1;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .profile-section:hover {
+            background-color: #e0f7f1;
+        }
+        .profile-section i {
+            font-size: 24px;
+            color: rgb(31, 75, 64);
+        }
+        .profile-section span {
+            font-size: 16px;
+            color: #444;
+            font-weight: bold;
+        }
+        .profile-section:hover span {
+            color: rgb(4, 87, 126);
+        }
+        .settings-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #f7f7f7;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            border-radius: 5px;
+            min-width: 150px;
+            z-index: 1000;
+        }
+        .settings-dropdown.active {
+            display: block;
+        }
+        .settings-dropdown a {
+            display: block;
+            padding: 10px 15px;
+            color: rgb(4, 87, 126);
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .settings-dropdown a:hover {
+            background-color: #e0f7f1;
+            color: rgb(31, 75, 64);
+        }
+
+        .profile {
+            display: flex;
+            padding: 2px 60px;
+            gap: 7.8rem;
+            box-shadow: 0 5px 8px rgba(14, 14, 14, 0.137);
+            background-color: #f7f7f7;
+        }
+         .box {
+            padding-left: 4%;
+            justify-items: center;
+            border-radius: 5px;
+            padding: 15px 40px;
+            justify-items: center;
+            transition: all 0.3s ease;
+        }
+        span {
+            font-size: 18px;
+            font-weight: bold;
+            display: block;
+            margin-top: 5px;
+        }
+        /* New paragraph style inside box for data */
+        .box p {
+            font-size: 14px;
+            color: #555;
+            margin-top: 3px;
+        }
+        .box.active {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            background-color: #e0f7f1;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+         i {
+            font-size: 36px;
+            color: rgb(31, 75, 64);
+            margin-bottom: 4px;
+        }
+         a{
+            text-decoration: none;
+            color: rgb(4, 87, 126);
+        }
